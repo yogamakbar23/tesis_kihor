@@ -9,7 +9,10 @@ import Section3 from "../components/Section/Section3";
 import Section4 from "../components/Section/Section4";
 import Section5 from "../components/Section/Section5";
 import Section6 from "../components/Section/Section6";
-import type { BentukKolam } from "../components/Section/Section2";
+import type {
+  BentukKolam,
+  DimensiKolam,
+} from "../components/Section/Section2";
 import FluxLines from "../components/FluxLines";
 
 type Ikan = "lele" | "nila";
@@ -19,6 +22,7 @@ export default function Home() {
   const [bentukKolam, setBentukKolam] = useState<BentukKolam | null>(null);
   const [volumeKolam, setVolumeKolam] = useState<number | null>(null);
   const [volumeAir, setVolumeAir] = useState<number | null>(null);
+  const [dimensiKolam, setDimensiKolam] = useState<DimensiKolam | null>(null);
   const [hasilPerhitungan, setHasilPerhitungan] = useState<{
     tebarAwal: number;
     survivalRate: number;
@@ -54,6 +58,7 @@ export default function Home() {
     setBentukKolam(null);
     setVolumeKolam(null);
     setVolumeAir(null);
+    setDimensiKolam(null);
     setHasilPerhitungan(null);
     setDataPakan(null);
     setDataFilterMekanis(null);
@@ -139,10 +144,12 @@ export default function Home() {
     bentuk: BentukKolam,
     hasilVolumeKolam: number,
     hasilVolumeAir: number,
+    dimensi: DimensiKolam,
   ) {
     setBentukKolam(bentuk);
     setVolumeKolam(hasilVolumeKolam);
     setVolumeAir(hasilVolumeAir);
+    setDimensiKolam(dimensi);
   }
 
   return (
@@ -175,6 +182,8 @@ export default function Home() {
             alt="Logo"
             width={50}
             height={50}
+            draggable={false}
+            loading="eager"
             className=" object-contain"
           />
           <h2 className=" text-[25px] font-bold text-[#1a1a2e]">
@@ -198,11 +207,9 @@ export default function Home() {
           <Section1 onSelectIkan={pilihIkan} />
         ) : bentukKolam === null ||
           volumeKolam === null ||
-          volumeAir === null ? (
-          <Section2
-            onBack={kembaliKeSection1}
-            onComplete={selesaiMenghitung}
-          />
+          volumeAir === null ||
+          dimensiKolam === null ? (
+          <Section2 onBack={kembaliKeSection1} onComplete={selesaiMenghitung} />
         ) : dataPakan !== null ? (
           section6Aktif ? (
             jenisBiofilter !== null && (
@@ -237,6 +244,7 @@ export default function Home() {
             bentuk={bentukKolam}
             volumeKolam={volumeKolam}
             volumeAir={volumeAir}
+            dimensiKolam={dimensiKolam}
             onKembali={kembaliKeSection2}
             onHitung={hitungDanTampilkanHasil}
           />

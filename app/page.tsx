@@ -10,7 +10,8 @@ export default function Landing() {
         width={200}
         height={200}
         className="mb-4"
-        loading="lazy"
+        draggable={false}
+        loading="eager"
       />
       <h1 className="text-3xl font-bold text-white mb-3">
         Selamat Datang di Laman Perencanaan Budidaya Resirkulasi

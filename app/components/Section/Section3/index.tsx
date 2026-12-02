@@ -1,7 +1,11 @@
-import Image from "next/image";
 import { useState } from "react";
-import type { BentukKolam } from "../Section2";
+import {
+  Tank3DPreview,
+  type BentukKolam,
+  type DimensiKolam,
+} from "../Section2";
 import InputSatuan from "../../InputSatuan";
+import { parseLocalizedNumber } from "../../../utils/number";
 
 export type JenisIkan = "lele" | "nila";
 
@@ -10,6 +14,7 @@ interface Section3Props {
   bentuk: BentukKolam;
   volumeKolam: number;
   volumeAir: number;
+  dimensiKolam: DimensiKolam;
   onKembali: () => void;
   onHitung: (
     tebarAwal: number,
@@ -25,6 +30,7 @@ export default function Section3({
   bentuk,
   volumeKolam,
   volumeAir,
+  dimensiKolam,
   onKembali,
   onHitung,
 }: Section3Props) {
@@ -35,14 +41,73 @@ export default function Section3({
   const [suhu, setSuhu] = useState("");
   const [kedalamanDifuser, setKedalamanDifuser] = useState("");
 
-  const hitungHasil = () => {
-    const tebar = Number(tebarAwal);
-    const sr = Number(survivalRate);
-    const bobot = Number(bobotTarget);
-    const suhuValue = Number(suhu);
-    const kedalamanDifuserValue = Number(kedalamanDifuser);
+  const previewBak = (() => {
+    switch (dimensiKolam.shape) {
+      case "persegi":
+      case "persegi-panjang":
+        return (
+          <Tank3DPreview
+            shape="persegi"
+            fish={ikan}
+            length={dimensiKolam.length}
+            width={dimensiKolam.width}
+            diameter={1}
+            upperHeight={dimensiKolam.height}
+            coneHeight={0}
+            waterDepth={dimensiKolam.waterDepth}
+          />
+        );
+      case "lingkaran":
+        return (
+          <Tank3DPreview
+            shape="lingkaran"
+            fish={ikan}
+            length={1}
+            width={1}
+            diameter={dimensiKolam.diameter}
+            upperHeight={dimensiKolam.height}
+            coneHeight={0}
+            waterDepth={dimensiKolam.waterDepth}
+          />
+        );
+      case "kerucut":
+        return (
+          <Tank3DPreview
+            shape="kerucut"
+            fish={ikan}
+            length={1}
+            width={1}
+            diameter={dimensiKolam.diameter}
+            upperHeight={dimensiKolam.upperHeight}
+            coneHeight={dimensiKolam.coneHeight}
+            waterDepth={dimensiKolam.waterDepth}
+          />
+        );
+      case "custom":
+        return (
+          <div className="flex h-[260px] items-center justify-center text-center text-sm text-slate-300">
+            Visualisasi 3D tidak tersedia untuk ukuran custom.
+          </div>
+        );
+    }
+  })();
 
-    if (tebar < 0 || sr < 0 || sr > 100 || bobot < 0) {
+  const hitungHasil = () => {
+    const tebar = parseLocalizedNumber(tebarAwal);
+    const sr = parseLocalizedNumber(survivalRate);
+    const bobot = parseLocalizedNumber(bobotTarget);
+    const suhuValue = parseLocalizedNumber(suhu);
+    const kedalamanDifuserValue = parseLocalizedNumber(kedalamanDifuser);
+
+    if (
+      !Number.isFinite(tebar) ||
+      !Number.isFinite(sr) ||
+      !Number.isFinite(bobot) ||
+      tebar < 0 ||
+      sr < 0 ||
+      sr > 100 ||
+      bobot < 0
+    ) {
       alert(
         "Masukkan tebar awal, survival rate (1-100%), dan bobot target yang valid.",
       );
@@ -69,83 +134,77 @@ export default function Section3({
 
   return (
     <section className="flex gap-35 px-6 text-white">
-      <div>
+      <div className="w-full max-w-[520px]">
         <h3 className="text-3xl font-bold">Informasi Bak</h3>
 
-        <div className="flex flex-col gap-3 mt-4">
-          <div className="flex gap-3 justify-between items-center rounded-xl border border-white/10 bg-[#242442] p-5 text-center">
-            <h4 className="text-lg font-semibold text-[#efc07b]">
-              Ikan yang Dipilih:
-            </h4>
-            <div className="flex items-center gap-2">
-              <Image
-                src={`/images/${ikan}.png`}
-                alt={`Ikan ${ikan}`}
-                width={50}
-                height={50}
-                className="mb-2 object-contain"
-              />
-              <p className="text-2xl font-bold capitalize">{ikan}</p>
-            </div>
+        <div className="mt-4 rounded-xl border border-white/10 bg-[#242442] p-4">
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <p className="text-xl font-bold">
+              {bentuk === "persegi-panjang"
+                ? "Persegi Panjang"
+                : bentuk.charAt(0).toUpperCase() + bentuk.slice(1)}
+            </p>
+            <p className="text-sm text-slate-300">
+              Ikan dipilih:{" "}
+              <span className="font-semibold capitalize text-white">
+                {ikan}
+              </span>
+            </p>
           </div>
 
-          <div className="flex gap-3 justify-between items-center rounded-xl border border-white/10 bg-[#242442] p-5 text-center">
-            <h4 className="text-lg font-semibold text-[#efc07b]">
-              Bentuk Bak:
-            </h4>
-            <div className="flex items-center gap-2">
-              <Image
-                src={
-                  bentuk === "persegi"
-                    ? "/images/kolam_persegi.png"
-                    : bentuk === "persegi-panjang"
-                      ? "/images/kolam_persegi.png"
-                      : bentuk === "lingkaran"
-                        ? "/images/kolam_lingkaran.png"
-                        : bentuk === "kerucut"
-                          ? "/images/kolam_kerucut.png"
-                          : "/images/kolam_persegi.png"
-                }
-                alt={`Kolam ${bentuk}`}
-                width={50}
-                height={50}
-                className="mb-2 object-contain"
-              />
-              <p className="text-2xl font-bold capitalize">
-                {bentuk === "persegi"
-                  ? "Persegi"
-                  : bentuk === "persegi-panjang"
-                    ? "Persegi Panjang"
-                    : bentuk === "lingkaran"
-                      ? "Lingkaran"
-                      : bentuk === "kerucut"
-                        ? "Kerucut"
-                        : "Custom"}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex gap-3 justify-between items-center rounded-xl border border-white/10 bg-[#242442] p-5 text-center">
-            <h4 className="text-lg font-semibold text-[#efc07b]">
-              Volume Bak:
-            </h4>
-            <div className="flex items-center gap-2">
-              <p className="text-4xl font-bold text-green-400">
-                {volumeKolam.toFixed(2)}
-              </p>
-              <p className="mt-1 text-xl">m³</p>
-            </div>
-          </div>
-
-          <div className="flex gap-3 justify-between items-center rounded-xl border border-white/10 bg-[#242442] p-5 text-center">
-            <h4 className="text-lg font-semibold text-[#efc07b]">
-              Volume Air:
-            </h4>
-            <div className="flex items-center gap-2">
-              <p className="text-4xl font-bold text-green-400">
-                {volumeAir.toFixed(2)}
-              </p>
-              <p className="mt-1 text-xl">m³</p>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+            <div className="min-w-0">{previewBak}</div>
+            <div className="flex flex-col gap-5 pr-1">
+              <div className="flex items-center gap-1">
+                <span
+                  aria-hidden="true"
+                  className="text-6xl font-extralight leading-[0.8] text-cyan-300"
+                >
+                  {"{"}
+                </span>
+                <div>
+                  <p className="text-xs text-slate-300">Volume Bak</p>
+                  <p className="whitespace-nowrap text-lg font-bold text-green-300">
+                    {volumeKolam.toLocaleString("id-ID", {
+                      minimumFractionDigits: 0,
+                      maximumFractionDigits: 2,
+                    })}{" "}
+                    m³
+                  </p>
+                  <p className="whitespace-nowrap text-lg text-green-200">
+                    {(volumeKolam * 1000).toLocaleString("id-ID", {
+                      minimumFractionDigits: 0,
+                      maximumFractionDigits: 2,
+                    })}{" "}
+                    L
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-1">
+                <span
+                  aria-hidden="true"
+                  className="text-6xl font-extralight leading-[0.8] text-sky-300"
+                >
+                  {"{"}
+                </span>
+                <div>
+                  <p className="text-xs text-slate-300">Volume Air</p>
+                  <p className="whitespace-nowrap text-lg font-bold text-sky-300">
+                    {volumeAir.toLocaleString("id-ID", {
+                      minimumFractionDigits: 0,
+                      maximumFractionDigits: 2,
+                    })}{" "}
+                    m³
+                  </p>
+                  <p className="whitespace-nowrap text-lg text-sky-200">
+                    {(volumeAir * 1000).toLocaleString("id-ID", {
+                      minimumFractionDigits: 0,
+                      maximumFractionDigits: 2,
+                    })}{" "}
+                    L
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

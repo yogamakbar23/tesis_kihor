@@ -60,7 +60,8 @@ export default function Section6({
           <p className="text-[#efc07b]">Pemberian Pakan Maksimum</p>
           <p className="mt-1 text-2xl font-bold">
             {pemberianPakanKg.toLocaleString("id-ID", {
-              maximumFractionDigits: 3,
+              minimumFractionDigits: 0,
+              maximumFractionDigits: 2,
             })}{" "}
             kg/hari
           </p>
@@ -79,7 +80,8 @@ export default function Section6({
         </p>
         <p className="mt-2 text-5xl font-bold text-green-400">
           {pTanKg.toLocaleString("id-ID", {
-            maximumFractionDigits: 4,
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2,
           })}{" "}
           kg/hari
         </p>
@@ -89,7 +91,11 @@ export default function Section6({
         <div className="flex-1 rounded-xl border border-white/10 bg-[#242442] p-5">
           <p className="text-[#efc07b]">Kebutuhan Brush Filter</p>
           <p className="mt-2 text-3xl font-bold">
-            {jumlahBrush.toLocaleString("id-ID")} brush
+            {jumlahBrush.toLocaleString("id-ID", {
+              minimumFractionDigits: 0,
+              maximumFractionDigits: 2,
+            })}{" "}
+            brush
           </p>
         </div>
         {filterMekanis && (
@@ -99,7 +105,11 @@ export default function Section6({
               <p className="mt-2 text-xl font-bold">—</p>
             ) : (
               <p className="mt-2 text-3xl font-bold">
-                {jumlahJapmat.toLocaleString("id-ID")} lembar
+                {jumlahJapmat.toLocaleString("id-ID", {
+                  minimumFractionDigits: 0,
+                  maximumFractionDigits: 2,
+                })}{" "}
+                lembar
               </p>
             )}
           </div>
@@ -118,19 +128,31 @@ export default function Section6({
           <div className="rounded-lg bg-[#1a1a2e] p-4">
             <p className="text-[#efc07b]">Kebutuhan Luas Permukaan Biofilter</p>
             <p className="mt-2 text-2xl font-bold">
-              {aMedia.toLocaleString("id-ID", { maximumFractionDigits: 4 })} m²
+              {aMedia.toLocaleString("id-ID", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2,
+              })}{" "}
+              m²
             </p>
           </div>
           <div className="rounded-lg bg-[#1a1a2e] p-4">
             <p className="text-[#efc07b]">Kebutuhan Volume Biofilter</p>
             <p className="mt-2 text-2xl font-bold">
-              {vMedia.toLocaleString("id-ID", { maximumFractionDigits: 4 })} m³
+              {vMedia.toLocaleString("id-ID", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2,
+              })}{" "}
+              m³
             </p>
           </div>
           <div className="rounded-lg bg-[#1a1a2e] p-4">
             <p className="text-[#efc07b]">Kebutuhan Wadah Biofilter</p>
             <p className="mt-2 text-2xl font-bold">
-              {vWadah.toLocaleString("id-ID", { maximumFractionDigits: 4 })} m³
+              {vWadah.toLocaleString("id-ID", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2,
+              })}{" "}
+              m³
             </p>
           </div>
         </div>
@@ -144,19 +166,31 @@ export default function Section6({
           <div className="rounded-lg bg-[#1a1a2e] p-4">
             <p className="text-[#efc07b]">Produksi TAN Harian</p>
             <p className="mt-2 text-2xl font-bold">
-              {pTanGram.toLocaleString("id-ID", { maximumFractionDigits: 4 })} g
+              {pTanGram.toLocaleString("id-ID", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2,
+              })}{" "}
+              g
             </p>
           </div>
           <div className="rounded-lg bg-[#1a1a2e] p-4">
             <p className="text-[#efc07b]">Produksi TAN Harian</p>
             <p className="mt-2 text-2xl font-bold">
-              {pTanMg.toLocaleString("id-ID", { maximumFractionDigits: 2 })} mg
+              {pTanMg.toLocaleString("id-ID", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2,
+              })}{" "}
+              mg
             </p>
           </div>
           <div className="rounded-lg bg-[#1a1a2e] p-4">
             <p className="text-[#efc07b]">Kebutuhan Debit Pompa</p>
             <p className="mt-2 text-2xl font-bold">
-              {q.toLocaleString("id-ID", { maximumFractionDigits: 2 })} LPD
+              {q.toLocaleString("id-ID", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2,
+              })}{" "}
+              LPD
             </p>
           </div>
           <div className="rounded-lg bg-[#1a1a2e] p-4">

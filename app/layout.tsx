@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
 import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const gamasans = localFont({
   src: [
@@ -29,7 +29,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn("h-full", "antialiased", gamasans.className, "font-sans", geist.variable)}>
+    <html
+      lang="en"
+      className={`h-full antialiased bg-white ${gamasans.className} ${geist.className}`}
+    >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

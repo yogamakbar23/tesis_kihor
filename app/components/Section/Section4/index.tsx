@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { JenisIkan } from "../Section3";
 import InputSatuan from "../../InputSatuan";
 import InputSatuanToggle from "../../InputSatuanToggle";
+import { parseLocalizedNumber } from "../../../utils/number";
 
 interface Section4Props {
   ikan: JenisIkan;
@@ -44,8 +45,8 @@ export default function Section4({
   const [beratKeringPakan, setBeratKeringPakan] = useState("");
 
   const hitungPakanDanLanjut = () => {
-    const protein = Number(proteinPakan);
-    const beratKering = Number(beratKeringPakan);
+    const protein = parseLocalizedNumber(proteinPakan);
+    const beratKering = parseLocalizedNumber(beratKeringPakan);
 
     let rasioPakan: number;
     let keteranganPakan: string;
@@ -55,7 +56,7 @@ export default function Section4({
       rasioPakan = pilihan / 100;
       keteranganPakan = `${pilihan}% dari biomasa akhir`;
     } else {
-      const nilaiCustom = Number(persentaseCustom);
+      const nilaiCustom = parseLocalizedNumber(persentaseCustom);
 
       if (!nilaiCustom || nilaiCustom <= 0) {
         alert("Masukkan jumlah pemberian pakan harian yang valid.");
@@ -76,7 +77,12 @@ export default function Section4({
       }
     }
 
-    if (!proteinPakan || protein <= 0 || protein > 100) {
+    if (
+      !proteinPakan ||
+      !Number.isFinite(protein) ||
+      protein <= 0 ||
+      protein > 100
+    ) {
       alert("Masukkan kadar protein pakan antara 1-100%.");
       return;
     }

@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import InputSatuan from "../../InputSatuan";
+import AerationPreview from "./AerationPreview";
+import { parseLocalizedNumber } from "../../../utils/number";
 
 const TABEL_CT = [
   [0, 14.6],
@@ -81,7 +83,7 @@ export default function Section5({
   const initialSisiJapmat =
     initialLuasJapmatM2 === null
       ? ""
-      : Math.sqrt(initialLuasJapmatM2 * 10000).toString();
+      : Math.sqrt(initialLuasJapmatM2 * 10000).toString().replace(".", ",");
   const [panjangJapmat, setPanjangJapmat] = useState(initialSisiJapmat);
   const [lebarJapmat, setLebarJapmat] = useState(initialSisiJapmat);
   const [diameterJapmat, setDiameterJapmat] = useState("");
@@ -95,9 +97,9 @@ export default function Section5({
   const sotr = aor / (0.77 * ((0.94 * ct - 5) / 9.08) * 1.024 ** (suhu - 20));
   const sote = 2.67 * (kedalamanDifuser / 100);
   const q = (sotr / (0.28 * (sote / 100))) * (100 / 60);
-  const panjangJapmatCm = Number(panjangJapmat);
-  const lebarJapmatCm = Number(lebarJapmat);
-  const diameterJapmatCm = Number(diameterJapmat);
+  const panjangJapmatCm = parseLocalizedNumber(panjangJapmat);
+  const lebarJapmatCm = parseLocalizedNumber(lebarJapmat);
+  const diameterJapmatCm = parseLocalizedNumber(diameterJapmat);
   const luasJapmatCm2 =
     modelJapmat === "persegi"
       ? Number.isFinite(panjangJapmatCm) &&
@@ -135,45 +137,21 @@ export default function Section5({
       <div className="flex w-[430px] flex-col gap-4">
         <h3 className="text-center text-3xl font-bold">Kebutuhan Aerasi</h3>
 
-        <div className="rounded-xl border border-green-400/40 bg-green-950/40 p-6">
-          <p className="text-center text-lg text-[#efc07b]">
-            Kebutuhan Aerasi (Q)
-          </p>
-          <p className="mt-3 text-center text-5xl font-bold text-green-400">
-            {q.toLocaleString("id-ID", {
-              maximumFractionDigits: 2,
-            })}{" "}
-            LPM
-          </p>
-        </div>
+        <div className="rounded-xl border border-green-400/40">
+          <div className=" bg-green-950/40 p-6">
+            <p className="text-center text-lg text-[#efc07b]">
+              Kebutuhan Aerator / Blower (Q)
+            </p>
+            <p className="mt-3 text-center text-5xl font-bold text-green-400">
+              {q.toLocaleString("id-ID", {
+                maximumFractionDigits: 2,
+              })}{" "}
+              LPM
+            </p>
+          </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-lg bg-[#242442] p-4">
-            <p className="text-sm text-[#efc07b]">SOTE</p>
-            <p className="mt-1 font-bold">
-              {sote.toLocaleString("id-ID", { maximumFractionDigits: 3 })}%
-            </p>
-          </div>
-          <div className="rounded-lg bg-[#242442] p-4">
-            <p className="text-sm text-[#efc07b]">SOTR</p>
-            <p className="mt-1 font-bold">
-              {sotr.toLocaleString("id-ID", { maximumFractionDigits: 4 })} kg
-              O₂/jam
-            </p>
-          </div>
-          <div className="rounded-lg bg-[#242442] p-4">
-            <p className="text-sm text-[#efc07b]">AOR</p>
-            <p className="mt-1 font-bold">
-              {aor.toLocaleString("id-ID", { maximumFractionDigits: 4 })} kg
-              O₂/jam
-            </p>
-          </div>
-          <div className="rounded-lg bg-[#242442] p-4">
-            <p className="text-sm text-[#efc07b]">RO2</p>
-            <p className="mt-1 font-bold">
-              {ro2.toLocaleString("id-ID", { maximumFractionDigits: 4 })} kg
-              O₂/hari
-            </p>
+          <div className=" bg-slate-950/20 p-3">
+            <AerationPreview />
           </div>
         </div>
       </div>

@@ -16,22 +16,19 @@ export default function InputSatuan({
   onChange,
   placeholder = "Masukkan nilai",
   satuan = "%",
-  min = 0,
-  max,
-  step = 0.1,
   disabled = false,
 }: InputSatuanProps) {
   return (
     <div className="flex w-full overflow-hidden rounded-lg border border-gray-600 bg-gray-800 focus-within:ring-2 focus-within:ring-blue-500">
       <input
         id={id}
-        type="number"
-        min={min}
-        max={max}
-        step={step}
+        type="text"
+        inputMode="decimal"
         value={value}
         disabled={disabled}
-        onChange={(event) => onChange(event.target.value)}
+        onChange={(event) =>
+          onChange(event.target.value.replace(/\./g, ","))
+        }
         placeholder={placeholder}
         className="disabled:cursor-not-allowed disabled:border-gray-700 disabled:bg-gray-900 disabled:text-gray-500 disabled:opacity-50 no-spinner min-w-0 flex-1 bg-transparent p-2 text-white placeholder:text-gray-500 outline-none"
       />
